@@ -1,0 +1,99 @@
+{
+  "task1": [
+    {
+      "call_id": "EMG-001",
+      "description": "Child choking, turning blue",
+      "severity_indicators": ["choking", "blue_skin"],
+      "location": {"lat": 40.7128, "lng": -74.0060},
+      "available_resources": {"ambulance": 2, "police": 1, "fire": 0},
+      "ground_truth": {
+        "priority_level": 5,
+        "resource_type": "ambulance"
+      }
+    },
+    {
+      "call_id": "EMG-002",
+      "description": "Minor cut, bleeding controlled",
+      "severity_indicators": ["cut", "controlled_bleeding"],
+      "location": {"lat": 34.0522, "lng": -118.2437},
+      "available_resources": {"ambulance": 1, "police": 0, "fire": 0},
+      "ground_truth": {
+        "priority_level": 2,
+        "resource_type": "ambulance"
+      }
+    },
+    {
+      "call_id": "EMG-003",
+      "description": "Burglary in progress at residential address",
+      "severity_indicators": ["burglary", "armed"],
+      "location": {"lat": 51.5074, "lng": -0.1278},
+      "available_resources": {"ambulance": 0, "police": 2, "fire": 0},
+      "ground_truth": {
+        "priority_level": 4,
+        "resource_type": "police"
+      }
+    }
+  ],
+  "task2": [
+    {
+      "scenario_id": "SCN-01",
+      "calls": [
+        {"call_id": "C1", "description": "Heart attack", "priority_level": 5},
+        {"call_id": "C2", "description": "House fire", "priority_level": 5},
+        {"call_id": "C3", "description": "Car accident", "priority_level": 4},
+        {"call_id": "C4", "description": "Pet lost", "priority_level": 1},
+        {"call_id": "C5", "description": "Noise complaint", "priority_level": 2}
+      ],
+      "ground_truth_ranking": ["C1", "C2", "C3", "C5", "C4"]
+    },
+    {
+      "scenario_id": "SCN-02",
+      "calls": [
+        {"call_id": "A1", "description": "Severe allergic reaction", "priority_level": 5},
+        {"call_id": "A2", "description": "Minor traffic collision", "priority_level": 2},
+        {"call_id": "A3", "description": "Gas leak", "priority_level": 4},
+        {"call_id": "A4", "description": "Lost child", "priority_level": 3},
+        {"call_id": "A5", "description": "Street performance", "priority_level": 1}
+      ],
+      "ground_truth_ranking": ["A1", "A3", "A4", "A2", "A5"]
+    }
+  ],
+  "task3": [
+    {
+      "scenario_id": "RES-01",
+      "calls": [
+        {"call_id": "R1", "description": "Unconscious child", "priority_level": 5, "critical": true},
+        {"call_id": "R2", "description": "Minor burn", "priority_level": 2, "critical": false},
+        {"call_id": "R3", "description": "Armed robbery", "priority_level": 5, "critical": true},
+        {"call_id": "R4", "description": "Cat stuck on tree", "priority_level": 1, "critical": false},
+        {"call_id": "R5", "description": "Car accident with injuries", "priority_level": 4, "critical": true}
+      ],
+      "available_resources": {"ambulance": 2, "police": 1, "fire": 0},
+      "ground_truth": {
+        "allocations": [
+          {"call_id": "R1", "resource_type": "ambulance", "dispatch_decision": "immediate"},
+          {"call_id": "R3", "resource_type": "police", "dispatch_decision": "immediate"},
+          {"call_id": "R5", "resource_type": "ambulance", "dispatch_decision": "immediate"}
+        ]
+      }
+    },
+    {
+      "scenario_id": "RES-02",
+      "calls": [
+        {"call_id": "S1", "description": "Fire in kitchen", "priority_level": 4, "critical": true},
+        {"call_id": "S2", "description": "Sprained ankle", "priority_level": 2, "critical": false},
+        {"call_id": "S3", "description": "Domestic disturbance", "priority_level": 3, "critical": false},
+        {"call_id": "S4", "description": "Severe asthma attack", "priority_level": 5, "critical": true},
+        {"call_id": "S5", "description": "Lost dog", "priority_level": 1, "critical": false}
+      ],
+      "available_resources": {"ambulance": 2, "police": 1, "fire": 1},
+      "ground_truth": {
+        "allocations": [
+          {"call_id": "S4", "resource_type": "ambulance", "dispatch_decision": "immediate"},
+          {"call_id": "S1", "resource_type": "fire", "dispatch_decision": "immediate"},
+          {"call_id": "S5", "resource_type": "police", "dispatch_decision": "delayed"}
+        ]
+      }
+    }
+  ]
+}
