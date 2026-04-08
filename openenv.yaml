@@ -1,0 +1,56 @@
+name: crisisops-ai
+version: 1.0.0
+
+description: OpenEnv-compliant emergency response decision simulator.
+
+tags:
+  - healthcare
+  - emergency-response
+  - decision-making
+
+observation_space:
+  type: object
+  fields:
+    description:
+      type: string
+      min_length: 5
+      max_length: 500
+    severity_indicators:
+      type: array
+      items:
+        type: string
+    location:
+      type: string
+    timestamp:
+      type: string
+      format: date-time
+    available_resources:
+      type: object
+      additionalProperties:
+        type: integer
+        minimum: 0
+
+action_space:
+  type: object
+  fields:
+    priority_level:
+      type: integer
+      minimum: 1
+      maximum: 5
+    resource_type:
+      type: string
+      enum:
+        - ambulance
+        - police
+        - fire
+    dispatch_decision:
+      type: string
+      enum:
+        - immediate
+        - delayed
+        - redirect
+
+reward_space:
+  type: number
+  minimum: 0.0
+  maximum: 1.0
